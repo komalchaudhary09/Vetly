@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Veterinary</string>
+    <string name="title_activity_home">Home</string>
+    <string name="title_activity_navbar">Navbar</string>
+    <string name="title_activity_welcome">Welcome</string>
+    <string name="title_activity_splash">Splash</string>
+    <string name="title_activity_login">Login</string>
+    <string name="title_activity_registration">Registration</string>
+    <string name="title_activity_forgotten">forgotten</string>
+</resources>
