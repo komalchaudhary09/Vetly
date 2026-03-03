@@ -2,6 +2,8 @@ package com.example.veterinary.viewmodel
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.example.veterinary.model.ProductModel
+import com.example.veterinary.repository.ProductRepo
 
 class ProductViewModel (val repo: ProductRepo) : ViewModel(){
     fun addProduct (model: ProductModel, callback:(Boolean, String) -> Unit){

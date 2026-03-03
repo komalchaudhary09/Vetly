@@ -1,9 +1,8 @@
 package com.example.veterinary
 
-import android.content.Context
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -54,11 +53,10 @@ class Login : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-           LoginBody()
-            }
+            LoginBody()
         }
     }
-
+}
 
 @Composable
 fun LoginBody() {
@@ -67,18 +65,13 @@ fun LoginBody() {
     var visibility by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
-    val sharedPreferences = context.getSharedPreferences("User", Context.MODE_PRIVATE)
-    val loclEmail: String? = sharedPreferences.getString("email", "")
-    val localPassword: String? = sharedPreferences.getString("password", "")
 
     Scaffold { padding ->
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
         ) {
-
             // Background Image
             Image(
                 painter = painterResource(id = R.drawable.food),
@@ -93,33 +86,18 @@ fun LoginBody() {
                     .padding(20.dp),
                 horizontalAlignment = Alignment.Start
             ) {
+                Spacer(modifier = Modifier.height(50.dp))
+
+                Text(text = "Welcome", fontSize = 52.sp, fontWeight = FontWeight.Bold, color = White)
+                Text(text = "Back", fontSize = 65.sp, fontWeight = FontWeight.Bold, color = White)
 
                 Spacer(modifier = Modifier.height(50.dp))
 
-                Text(
-                    text = "Welcome",
-                    fontSize = 52.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = White
-                )
-
-                Text(
-                    text = "Back",
-                    fontSize = 65.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = White
-                )
-
-                Spacer(modifier = Modifier.height(50.dp))
-
-                // Card with login fields
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .fillMaxHeight(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = Green.copy(alpha = 0.6f)
-                    ),
+                    colors = CardDefaults.cardColors(containerColor = Green.copy(alpha = 0.6f)),
                     elevation = CardDefaults.cardElevation(0.dp)
                 ) {
                     Column(
@@ -127,25 +105,18 @@ fun LoginBody() {
                             .fillMaxSize()
                             .padding(16.dp)
                     ) {
-                        Text(
-                            text = "Login",
-                            fontSize = 36.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = White
-                        )
+                        Text(text = "Login", fontSize = 36.sp, fontWeight = FontWeight.Bold, color = White)
 
                         Spacer(modifier = Modifier.height(30.dp))
 
-                        // Email field
+                        // Email Field
                         OutlinedTextField(
                             value = email,
                             onValueChange = { email = it },
                             placeholder = { Text("abc@gmail.com") },
                             colors = TextFieldDefaults.colors(
                                 unfocusedContainerColor = Color(0xFFE0E0E0),
-                                focusedContainerColor = Color(0xFFE0E0E0),
-                                focusedIndicatorColor = White,
-                                unfocusedIndicatorColor = Color.Transparent
+                                focusedContainerColor = Color(0xFFE0E0E0)
                             ),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
@@ -155,16 +126,14 @@ fun LoginBody() {
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // Password field
+                        // Password Field
                         OutlinedTextField(
                             value = password,
                             onValueChange = { password = it },
                             placeholder = { Text("****") },
                             colors = TextFieldDefaults.colors(
                                 unfocusedContainerColor = Color(0xFFE0E0E0),
-                                focusedContainerColor = Color(0xFFE0E0E0),
-                                focusedIndicatorColor = White,
-                                unfocusedIndicatorColor = Color.Transparent
+                                focusedContainerColor = Color(0xFFE0E0E0)
                             ),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
@@ -174,9 +143,7 @@ fun LoginBody() {
                             trailingIcon = {
                                 IconButton(onClick = { visibility = !visibility }) {
                                     Icon(
-                                        painter = if (visibility)
-                                            painterResource(R.drawable.eye)
-                                        else painterResource(R.drawable.eyeoff),
+                                        painter = painterResource(if (visibility) R.drawable.eye else R.drawable.eyeoff),
                                         contentDescription = null
                                     )
                                 }
@@ -185,7 +152,7 @@ fun LoginBody() {
 
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        // Forgot Password
+                        // Forgot Password Link
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -197,47 +164,40 @@ fun LoginBody() {
                                 color = White,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.clickable {
-                                    val intent = Intent(context, forgotten::class.java)
-                                    context.startActivity(intent)
+                                    // Ensure 'forgotten' class exists
+                                    context.startActivity(Intent(context, forgotten::class.java))
                                 }
                             )
                         }
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // Login Button with Green background
+                        // LOGIN BUTTON
                         Button(
                             onClick = {
-                                // Check for empty or invalid input
-                                if (email.isBlank() || password.isBlank() || email != loclEmail || password != localPassword) {
-                                    Toast.makeText(context, "Invalid login", Toast.LENGTH_SHORT).show()
-                                } else {
-                                    val intent = Intent(context, Home::class.java)
-                                    context.startActivity(intent)
-                                }
+                                // Navigate directly to Home
+                                val intent = Intent(context, Home::class.java)
+                                context.startActivity(intent)
+
+                                // Close login activity so user can't back into it
+                                (context as? Activity)?.finish()
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 15.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Green
-                            )
+                            colors = ButtonDefaults.buttonColors(containerColor = Green)
                         ) {
-                            Text(
-                                text = "Login",
-                                color = White
-                            )
+                            Text(text = "Login", color = White)
                         }
 
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        // Signup Link
+                        // Registration Link
                         Text(
-                            "Don't have an account? SignUp",
+                            text = "Don't have an account? SignUp",
                             modifier = Modifier
                                 .clickable {
-                                    val intent = Intent(context, Registration::class.java)
-                                    context.startActivity(intent)
+                                    context.startActivity(Intent(context, Registration::class.java))
                                 }
                                 .padding(15.dp),
                             color = White
